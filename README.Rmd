@@ -1,0 +1,126 @@
+---
+title: "Prevalence-aware Feature Selection Improves Biomarker Identification in Microbiome Studies"
+output: github_document
+---
+
+## Overview
+
+Identifying robust microbial biomarkers remains a major challenge in microbiome research. Machine learning models, particularly Random Forest, are widely used for disease classification and biomarker discovery, yet the selected biomarkers often vary substantially across datasets and sample sizes, limiting reproducibility and biological interpretability.
+
+This repository implements a **prevalence-aware feature selection framework**, which integrates species prevalence into machine learning feature importance scores to improve the stability and reproducibility of microbiome biomarker identification.
+
+The method is described in:
+
+Yang R., Li Y., Sankaran K., Mace T.A., Hart P.A., Ma Q., Wang X.-W., Ke S.  
+*Prevalence aware feature selection improves biomarker identification in microbiome studies.*
+
+---
+
+## Motivation
+
+Traditional feature importance metrics (e.g., Gini impurity or Mean Decrease Accuracy) rely solely on abundance information and may identify dataset-specific taxa rather than reproducible disease-associated biomarkers.
+
+Our work shows that:
+
+- the probability of a taxon being consistently identified as a biomarker follows a scaling law with prevalence
+- integrating prevalence into feature importance improves feature selection stability without sacrificing predictive performance
+
+---
+
+## Core Idea
+
+We observed a universal relationship between:
+
+- taxon prevalence $p$
+- frequency of being selected as a biomarker $f$
+
+This relationship follows an approximate power-law scaling:
+
+$$
+f(p) \propto p^{\alpha}
+$$
+
+where $\alpha \approx 2.5$ in both simulated and real microbiome datasets.
+
+We incorporate this observation into feature selection by adjusting feature importance:
+
+$$
+I_j^{adj} = I_j \times p_j^{\alpha}
+$$
+
+where:
+
+- $I_j$: original feature importance (Gini or MDA)  
+- $p_j$: prevalence of taxon $j$  
+- $\alpha$: prevalence exponent (default = 2.5)
+
+This produces a **prevalence-integrated importance score** used for feature ranking.
+
+---
+
+## Method Workflow
+
+1. Microbiome abundance table
+2. Compute prevalence (training data only)
+3. Train Random Forest model
+4. Extract feature importance
+5. Scale importance by prevalence^α
+6. Rank features
+7. Select top-k biomarkers
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/KelabatOSU/Feature_selection
+cd Feature_selection
+```
+
+## Required R Packages
+
+install.packages(c(
+  "randomForest",
+  "dplyr",
+  "ggplot2",
+  "SparseDOSSA2"
+))
+
+## Example Usage
+
+```r
+library(randomForest)
+
+# abundance matrix (samples x taxa)
+# X : feature matrix
+# y : phenotype
+
+# compute prevalence
+prev <- colSums(X > 0) / nrow(X)
+
+# train random forest
+rf <- randomForest(x = X, y = y)
+
+# extract importance
+imp <- importance(rf)[, "MeanDecreaseGini"]
+
+# prevalence-integrated importance
+imp_adj <- imp * (prev^2.5)
+
+# select top features
+k <- floor(length(imp_adj) * 0.1)
+top_features <- names(sort(imp_adj, decreasing = TRUE))[1:k]
+
+top_features
+```
+
+## Data Sources
+
+Real microbiome datasets used in this study are publicly available:
+
+- **MDAD** (Microbiome Differential Abundance Datasets)
+- **curatedMetagenomicData**
+
+Simulation data were generated using:
+
+- **SparseDOSSA2**
