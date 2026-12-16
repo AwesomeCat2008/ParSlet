@@ -7,9 +7,10 @@ library(reshape2)
 library(ggpubr)
 library(cowplot)
 
-setwd("/Users/yrx/Downloads/feature_selection/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-AUCs <- read.csv(file = "../results/Simulated0.01_AUC_cross_power.csv")
+AUCs <- read.csv(file = "results/Simulated0.01_AUC_cross_power.csv")
 dat_AUC <- data.frame(AUC=c(AUCs$AUC_g,AUCs$AUC_a),frac=c(AUCs$frac,AUCs$frac),ff=c(AUCs$ff,AUCs$ff),
                       types=c(rep("Original",nrow(AUCs)),rep("Integrated",nrow(AUCs))))
 
@@ -53,7 +54,7 @@ pdf11<-ggplot(data = dat_AUC[dat_AUC$AUC<0,],aes(x=types,y=(AUC),color=factor(ty
     legend.position = "none")
 
 
-AUCs <- read.csv(file = "../results/Simulated0.05_AUC_cross_power.csv")
+AUCs <- read.csv(file = "results/Simulated0.05_AUC_cross_power.csv")
 dat_AUC <- data.frame(AUC=c(AUCs$AUC_a,AUCs$AUC_g),frac=c(AUCs$frac,AUCs$frac),ff=c(AUCs$ff,AUCs$ff),
                       types=c(rep("Original",nrow(AUCs)),rep("Integrated",nrow(AUCs))))
 
@@ -95,7 +96,7 @@ pdf21<- ggplot(data = dat_AUC[dat_AUC$AUC<0,],aes(x=types,y=(AUC),color=factor(t
     axis.ticks = element_line(size = 0.2),
     legend.position = "none")
 
-AUCs <- read.csv(file = "../results/Simulated0.2_AUC_cross_power.csv")
+AUCs <- read.csv(file = "results/Simulated0.2_AUC_cross_power.csv")
 dat_AUC <- data.frame(AUC=c(AUCs$AUC_a,AUCs$AUC_g),frac=c(AUCs$frac,AUCs$frac),ff=c(AUCs$ff,AUCs$ff),
                       types=c(rep("Original",nrow(AUCs)),rep("Integrated",nrow(AUCs))))
 
@@ -142,5 +143,5 @@ pdf31<- ggplot(data = dat_AUC[dat_AUC$AUC<0,],aes(x=types,y=(AUC),color=factor(t
 p1 = ggarrange(pdf1,pdf2,pdf3,pdf11,pdf21,pdf31,ncol = 6,nrow=1)
 print(p1)
 
-ggsave(p1,file=paste("../figs/denoise_power.png",sep = ""),width=12, height=7.5)
+ggsave(p1,file=paste("figs/denoise_power.png",sep = ""),width=12, height=7.5)
 

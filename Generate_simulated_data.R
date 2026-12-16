@@ -2,7 +2,8 @@
 
 # R 4.0.3
 
-setwd("/Users/xuwenwang/Downloads/SparseDOSSA2")
+# Run from the repository root; tables are written to data/.
+dir.create("data", showWarnings = FALSE)
 
 library(SparseDOSSA2)
 
@@ -17,8 +18,8 @@ for (Nsam in c(0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5)){
     labels[labels==0] = "Health"
     labels[labels==1] = "Nonhealth"
     relative_abudance$status = labels
-    write.table(relative_abudance,file = paste('Stool0.01_f_',Nsam,'_',frac,'.csv',sep = ""),row.names = T,col.names = T,sep = ",")
-    write.table(spike_ined,file = paste('Spike_Stool0.01__f_',Nsam,'_',frac,'.csv',sep = ""),row.names = T,col.names = T,sep = ",")
+    write.table(relative_abudance,file = paste('data/Stool0.01_f_',Nsam,'_',frac,'.csv',sep = ""),row.names = T,col.names = T,sep = ",")
+    write.table(spike_ined,file = paste('data/Spike_Stool0.01__f_',Nsam,'_',frac,'.csv',sep = ""),row.names = T,col.names = T,sep = ",")
   }
 }
 
@@ -34,9 +35,10 @@ for (Nsam in c(0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5)){
     labels[labels==0] = "Health"
     labels[labels==1] = "Nonhealth"
     relative_abudance$status = labels
-    write.table(relative_abudance,file = paste('Stool0.05_f_',Nsam,'_',frac,'.csv',sep = ""),row.names = T,col.names = T,sep = ",")
-    write.table(spike_ined,file = paste('Spike_Stool0.05__f_',Nsam,'_',frac,'.csv',sep = ""),row.names = T,col.names = T,sep = ",")
+    write.table(relative_abudance,file = paste('data/Stool0.05_f_',Nsam,'_',frac,'.csv',sep = ""),row.names = T,col.names = T,sep = ",")
+    write.table(spike_ined,file = paste('data/Spike_Stool0.05__f_',Nsam,'_',frac,'.csv',sep = ""),row.names = T,col.names = T,sep = ",")
   }
 }
 
-
+source("R/parslet.R")
+parslet_record_session("Generate_simulated_data")

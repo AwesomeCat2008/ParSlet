@@ -77,42 +77,58 @@ git clone https://github.com/KelabatOSU/Feature_selection
 cd Feature_selection
 ```
 
-## Required R Packages
+The scoring functions live in `R/parslet.R` and need only base R. Load them
+with `source("R/parslet.R")`. The analysis scripts also need:
 
-install.packages(c(
-  "randomForest",
-  "dplyr",
-  "ggplot2",
-  "SparseDOSSA2"
-))
+```r
+install.packages(c("randomForest", "pROC", "dplyr", "tidyr", "reshape2",
+                   "ggplot2", "ggpubr", "cowplot", "gridExtra", "paletteer",
+                   "unikn", "ggtext", "treemap", "treemapify"))
+# Bioconductor: SparseDOSSA2 (simulations), curatedMetagenomicData, DT
+```
+
+See `PACKAGE_VERSIONS.md` for the versions the results were checked with.
+Every `Run_*.R` script writes `sessionInfo()` to
+`results/sessionInfo/<script>.txt` when it finishes.
 
 ## Example Usage
 
 ```r
 library(randomForest)
+source("R/parslet.R")
 
-# abundance matrix (samples x taxa)
-# X : feature matrix
-# y : phenotype
+# X : abundance table of the training samples (samples x taxa)
+# y : phenotype factor
 
-# compute prevalence
-prev <- colSums(X > 0) / nrow(X)
+rf   <- randomForest(x = X, y = y, importance = TRUE)
+imp  <- importance(rf)[, "MeanDecreaseGini"]   # or "MeanDecreaseAccuracy"
+prev <- parslet_prevalence(X)                  # fraction of samples > 0
 
-# train random forest
-rf <- randomForest(x = X, y = y)
+# importance * prevalence^2.5, top 10% of features
+top_features <- parslet_select(imp, prev, alpha = 2.5, top_frac = 0.1)
 
-# extract importance
-imp <- importance(rf)[, "MeanDecreaseGini"]
-
-# prevalence-integrated importance
-imp_adj <- imp * (prev^2.5)
-
-# select top features
-k <- floor(length(imp_adj) * 0.1)
-top_features <- names(sort(imp_adj, decreasing = TRUE))[1:k]
-
-top_features
+# just the adjusted scores
+imp_adj <- parslet_score(imp, prev, alpha = 2.5)
 ```
+
+`alpha = 1` gives the linear variant used in the supplementary figures.
+
+## Repository layout and running the scripts
+
+Run every script from the repository root (for example
+`Rscript Run_Fig4_simulated_overlap.R 0.2`). Paths are relative to it:
+
+| Folder | Contents |
+|---|---|
+| `R/` | `parslet.R`: `parslet_prevalence()`, `parslet_score()`, `parslet_select()`, `parslet_record_session()` |
+| `data/` | SparseDOSSA2 simulations (`Stool<effect>_f_2_<spike>.csv`, ground truth `Spike_Stool...csv`). Only effect size 0.2 is included. |
+| `data/mdad/` | MDAD case-control tables for `Run_Fig5_real_overlap.R` and the real-data figures (not included) |
+| `results/` | Outputs of the `Run_*.R` scripts, read by the `Fig*.R` scripts |
+| `figs/` | Figures written by the `Fig*.R` scripts |
+| `tests/` | `test_parslet.R` (unit checks) and `verify_refactor.sh` (old vs new pipeline on the 0.2 simulations) |
+
+The simulation `Run_*.R` scripts take the effect sizes to run as arguments
+(default `0.01 0.05 0.2`).
 
 ## Data Sources
 

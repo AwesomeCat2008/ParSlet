@@ -1,7 +1,22 @@
+# Random Forest importances for disease vs healthy within each
+# curatedMetagenomicData study (CRC, IBD, T2D, adenoma, IGT), used by
+# Fig7_consistence.R. This one script replaces the three identical copies
+# that used to be in the repository (Curated.R, Run_Fig6_Curated.R,
+# Export_Curated.R).
+#
+# Run from the repository root:  Rscript Run_Fig7_Curated.R
+# Downloads MetaPhlAn profiles through curatedMetagenomicData (Bioconductor).
+# Writes results/Curated_feautures.csv (file name kept as Fig7 expects it).
+#
+# Note: `richness` below is the number of samples (study, both groups) in
+# which a species is present, not a fraction. Fig7 ranks within one study, so
+# ParSlet's ranking is the same either way.
+
 library(curatedMetagenomicData)
 library(dplyr)
 library(DT)
 library(randomForest)
+source("R/parslet.R")
 
 taxa_table <- curatedMetagenomicData(pattern = "relative_abundance", dryrun = FALSE)
 
@@ -75,4 +90,7 @@ for (study in unique(sampleMetadata_sub1$study_name)){
   }
 }
 
-write.csv(features,file = "Curated_feautures.csv",row.names = F)
+dir.create("results", showWarnings = FALSE)
+write.csv(features,file = "results/Curated_feautures.csv",row.names = F)
+
+parslet_record_session("Run_Fig7_Curated")

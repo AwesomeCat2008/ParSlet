@@ -6,9 +6,10 @@ library(tidyr)
 library(reshape2)
 library(ggpubr)
 
-setwd("/Users/yrx/Downloads/feature_selection/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-features <- read.csv(file = "../results/Real_AUC_cross.csv")
+features <- read.csv(file = "results/Real_AUC_cross.csv")
 df_features <- data.frame(AUCs=c(features$AUC_a,features$AUC_g),dataset=c(features$ff,features$ff),
                           frac=c(features$frac,features$frac),type=c(rep("Integrated",nrow(features)),rep("Original",nrow(features))))
 

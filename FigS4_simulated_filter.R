@@ -7,14 +7,15 @@ library(reshape2)
 library(ggpubr)
 library(paletteer)
 
-setwd("/Users/xuwenwang/Dropbox/Projects/Classification_law/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-features <- read.csv(file = "../results/Simulated0.01_features_filter_0.05.csv")
+features <- read.csv(file = "results/Simulated0.01_features_filter_0.05.csv")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
 for (ffs in c(0.05,0.1,0.2)){
-  dat1_sub <- read.csv(file = paste("../data/Stool0.01_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
+  dat1_sub <- read.csv(file = paste("data/Stool0.01_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
   
   overlap_matrix1 <- matrix(0, nrow = ngroup,ncol=ngroup)
   overlap_matrix2 <- matrix(0,nrow = ngroup,ncol=ngroup)
@@ -52,11 +53,11 @@ for (ffs in c(0.05,0.1,0.2)){
         data_rich2 <- data.frame(species=colnames(train_table2),richness2=colSums(train_table2>0)/nrow(train_table2))
         
         
-        g3 <- features_sub$MeanDecreaseGini[i1] *  as.numeric(data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)])^2.5
-        g4 <- features_sub$MeanDecreaseGini[i2] *  as.numeric(data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)])^2.5
+        g3 <- parslet_score(features_sub$MeanDecreaseGini[i1], data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)], alpha = 2.5)
+        g4 <- parslet_score(features_sub$MeanDecreaseGini[i2], data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)], alpha = 2.5)
         
-        a3 <- features_sub$MeanDecreaseAccuracy[i1] *  (data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)])^2.5
-        a4 <- features_sub$MeanDecreaseAccuracy[i2] *  (data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)])^2.5
+        a3 <- parslet_score(features_sub$MeanDecreaseAccuracy[i1], data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)], alpha = 2.5)
+        a4 <- parslet_score(features_sub$MeanDecreaseAccuracy[i2], data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)], alpha = 2.5)
         
         sorted_indicesg3 <- order(g3,decreasing = T)
         sorted_indicesg4 <- order(g4,decreasing = T)
@@ -132,12 +133,12 @@ for (ffs in c(0.05,0.1,0.2)){
 
 p0 = do.call(ggarrange, c(pdf1, list(labels = c("a", "b", "c"),ncol = 3, nrow = 1),align="hv"))
 
-features <- read.csv(file = "../results/Simulated0.01_features_filter_0.1.csv")
+features <- read.csv(file = "results/Simulated0.01_features_filter_0.1.csv")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
 for (ffs in c(0.05,0.1,0.2)){
-  dat1_sub <- read.csv(file = paste("../data/Stool0.01_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
+  dat1_sub <- read.csv(file = paste("data/Stool0.01_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
 
   overlap_matrix1 <- matrix(0, nrow = ngroup,ncol=ngroup)
   overlap_matrix2 <- matrix(0,nrow = ngroup,ncol=ngroup)
@@ -175,11 +176,11 @@ for (ffs in c(0.05,0.1,0.2)){
         data_rich2 <- data.frame(species=colnames(train_table2),richness2=colSums(train_table2>0)/nrow(train_table2))
         
         
-        g3 <- features_sub$MeanDecreaseGini[i1] *  as.numeric(data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)])^2.5
-        g4 <- features_sub$MeanDecreaseGini[i2] *  as.numeric(data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)])^2.5
+        g3 <- parslet_score(features_sub$MeanDecreaseGini[i1], data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)], alpha = 2.5)
+        g4 <- parslet_score(features_sub$MeanDecreaseGini[i2], data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)], alpha = 2.5)
         
-        a3 <- features_sub$MeanDecreaseAccuracy[i1] *  (data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)])^2.5
-        a4 <- features_sub$MeanDecreaseAccuracy[i2] *  (data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)])^2.5
+        a3 <- parslet_score(features_sub$MeanDecreaseAccuracy[i1], data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)], alpha = 2.5)
+        a4 <- parslet_score(features_sub$MeanDecreaseAccuracy[i2], data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)], alpha = 2.5)
         
         sorted_indicesg3 <- order(g3,decreasing = T)
         sorted_indicesg4 <- order(g4,decreasing = T)
@@ -256,12 +257,12 @@ for (ffs in c(0.05,0.1,0.2)){
 p1 = do.call(ggarrange, c(pdf1, list(labels = c("a", "b", "c"),ncol = 3, nrow = 1),align="hv"))
 
 
-features <- read.csv(file = "../results/Simulated0.01_features_filter_0.2.csv")
+features <- read.csv(file = "results/Simulated0.01_features_filter_0.2.csv")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
 for (ffs in c(0.05,0.1,0.2)){
-  dat1_sub <- read.csv(file = paste("../data/Stool0.01_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
+  dat1_sub <- read.csv(file = paste("data/Stool0.01_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
   
   overlap_matrix1 <- matrix(0, nrow = ngroup,ncol=ngroup)
   overlap_matrix2 <- matrix(0,nrow = ngroup,ncol=ngroup)
@@ -299,11 +300,11 @@ for (ffs in c(0.05,0.1,0.2)){
         data_rich2 <- data.frame(species=colnames(train_table2),richness2=colSums(train_table2>0)/nrow(train_table2))
         
         
-        g3 <- features_sub$MeanDecreaseGini[i1] *  as.numeric(data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)])^2.5
-        g4 <- features_sub$MeanDecreaseGini[i2] *  as.numeric(data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)])^2.5
+        g3 <- parslet_score(features_sub$MeanDecreaseGini[i1], data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)], alpha = 2.5)
+        g4 <- parslet_score(features_sub$MeanDecreaseGini[i2], data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)], alpha = 2.5)
         
-        a3 <- features_sub$MeanDecreaseAccuracy[i1] *  (data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)])^2.5
-        a4 <- features_sub$MeanDecreaseAccuracy[i2] *  (data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)])^2.5
+        a3 <- parslet_score(features_sub$MeanDecreaseAccuracy[i1], data_rich1$richness1[match(features_sub$Feature[i1],data_rich1$species)], alpha = 2.5)
+        a4 <- parslet_score(features_sub$MeanDecreaseAccuracy[i2], data_rich2$richness2[match(features_sub$Feature[i2],data_rich2$species)], alpha = 2.5)
         
         sorted_indicesg3 <- order(g3,decreasing = T)
         sorted_indicesg4 <- order(g4,decreasing = T)
@@ -381,4 +382,4 @@ p2 = do.call(ggarrange, c(pdf1, list(labels = c("a", "b", "c"),ncol = 3, nrow = 
 
 
 p3 = ggarrange(p0,p1,p2,ncol = 1,nrow=3,align = "hv")
-ggsave(p3,file=paste("../figures/Simulated_feature_filter.pdf",sep = ""),width=7, height=7.7, dpi = 500,scale = 0.9)
+ggsave(p3,file=paste("figs/Simulated_feature_filter.pdf",sep = ""),width=7, height=7.7, dpi = 500,scale = 0.9)

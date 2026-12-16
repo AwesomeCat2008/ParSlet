@@ -6,15 +6,16 @@ library(tidyr)
 library(reshape2)
 library(ggpubr)
 
-setwd("/Users/yrx/Downloads/FeatureSelection/feature_selection/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-features <- read.csv(file = "../results/Real_feautures_filter.csv")
+features <- read.csv(file = "results/Real_feautures_filter.csv")
 
 pdf1 = list()
 index = 1
 
 for (ffs in unique(features$ff)){
-  dat1_sub <- read.csv(file = paste("../data/",ffs,sep = ""))
+  dat1_sub <- read.csv(file = paste("data/mdad/",ffs,sep = ""))
   ngroup <-  length(unique(features$frac[features$ff==ffs]))
   data_rich <- data.frame(species=colnames(dat1_sub),
                           richness1=colSums(dat1_sub>0)/nrow(dat1_sub))
@@ -47,4 +48,4 @@ for (ffs in unique(features$ff)){
 p1 = do.call(ggarrange, c(pdf1, list(ncol = 5, nrow = 2),align="hv"))
 print(p1)
 
-ggsave(p1,file=paste("../figs/Real_richness.png",sep = ""),width=12, height=5, dpi = 500)
+ggsave(p1,file=paste("figs/Real_richness.png",sep = ""),width=12, height=5, dpi = 500)

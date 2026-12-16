@@ -7,9 +7,10 @@ library(reshape2)
 library(ggpubr)
 library(unikn) 
 
-setwd("/Users/xuwenwang/Dropbox/Projects/Classification_law/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-features <- read.csv(file = "../results/Real_feautures.csv")
+features <- read.csv(file = "results/Real_feautures.csv")
 
 pdf1 = list()
 pdf2 = list()
@@ -18,7 +19,7 @@ index = 1
 for (ffs in unique(features$ff)){
   ngroup <-  length(unique(features$frac[features$ff==ffs]))
   print(ngroup)
-  dat1_sub <- read.csv(file = paste("../data/",ffs,sep = ""))
+  dat1_sub <- read.csv(file = paste("data/mdad/",ffs,sep = ""))
   
   if (ngroup==10){
     overlap_matrix1 <- matrix(0, nrow = ngroup,ncol=ngroup)
@@ -53,11 +54,11 @@ for (ffs in unique(features$ff)){
                                   richness2=colSums(train_table2>0)/nrow(train_table2))
           
           
-          g3 <- features_sub$MeanDecreaseGini[i1] *  as.numeric(data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)])
-          g4 <- features_sub$MeanDecreaseGini[i2] *  as.numeric(data_rich$richness2[match(features_sub$Feature[i2],data_rich$species)])
+          g3 <- parslet_score(features_sub$MeanDecreaseGini[i1], data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)], alpha = 1)
+          g4 <- parslet_score(features_sub$MeanDecreaseGini[i2], data_rich$richness2[match(features_sub$Feature[i2],data_rich$species)], alpha = 1)
           
-          a3 <- features_sub$MeanDecreaseAccuracy[i1] *  data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)]
-          a4 <- features_sub$MeanDecreaseAccuracy[i2] *  data_rich$richness2[match(features_sub$Feature[i2],data_rich$species)]
+          a3 <- parslet_score(features_sub$MeanDecreaseAccuracy[i1], data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)], alpha = 1)
+          a4 <- parslet_score(features_sub$MeanDecreaseAccuracy[i2], data_rich$richness2[match(features_sub$Feature[i2],data_rich$species)], alpha = 1)
           
           sorted_indicesg3 <- order(g3,decreasing = T)
           sorted_indicesg4 <- order(g4,decreasing = T)
@@ -133,4 +134,4 @@ for (ffs in unique(features$ff)){
 }
 
 p1 = do.call(ggarrange, c(pdf1, list(ncol = 5, nrow = 2),align="hv"))
-ggsave(p1,file=paste("../figures/Real_feature.pdf",sep = ""),width=11, height=4.7, dpi = 500)
+ggsave(p1,file=paste("figs/Real_feature.pdf",sep = ""),width=11, height=4.7, dpi = 500)

@@ -8,9 +8,10 @@ library(ggpubr)
 library(ggtext)
 library(cowplot)
 
-setwd("/Users/yrx/Downloads/FeatureSelection/feature_selection/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-features <- read.csv(file = "../results/Real_feautures_filter.csv")
+features <- read.csv(file = "results/Real_feautures_filter.csv")
 
 pdf1 = list()
 pdf2 = list()
@@ -23,7 +24,7 @@ for (ffs in unique(features$ff)[6:7]){
   ngroup <-  length(unique(features$frac[features$ff==ffs]))
   print(ngroup)
   
-  taxa_table <- read.csv(file = paste("../data/",ffs,sep = ""))
+  taxa_table <- read.csv(file = paste("data/mdad/",ffs,sep = ""))
   set.seed(1)
   train_indices1 <- sample(1:nrow(taxa_table), size = 0.1 * (ncol(taxa_table)-1))
   
@@ -249,7 +250,7 @@ for (ffs in unique(features$ff)[6:7]){
   ngroup <- length(unique(features$frac[features$ff == ffs]))
   print(ngroup)
   
-  taxa_table <- read.csv(file = paste("../data/", ffs, sep = ""))
+  taxa_table <- read.csv(file = paste("data/mdad/", ffs, sep = ""))
   set.seed(1)
   train_indices1 <- sample(1:nrow(taxa_table), size = 0.1 * (ncol(taxa_table) - 1))
   
@@ -274,10 +275,10 @@ for (ffs in unique(features$ff)[6:7]){
   feature_sub1$richness <- data_rich1$richness[match(feature_sub1$Feature, data_rich1$species)]
   feature_sub2$richness <- data_rich2$richness[match(feature_sub2$Feature, data_rich2$species)]
   
-  g1 <- feature_sub1$MeanDecreaseGini * (feature_sub1$richness ^ 2.5)
-  g2 <- feature_sub2$MeanDecreaseGini * (feature_sub2$richness ^ 2.5)
-  a1 <- feature_sub1$MeanDecreaseAccuracy * (feature_sub1$richness ^ 2.5)
-  a2 <- feature_sub2$MeanDecreaseAccuracy * (feature_sub2$richness ^ 2.5)
+  g1 <- parslet_score(feature_sub1$MeanDecreaseGini, feature_sub1$richness, alpha = 2.5)
+  g2 <- parslet_score(feature_sub2$MeanDecreaseGini, feature_sub2$richness, alpha = 2.5)
+  a1 <- parslet_score(feature_sub1$MeanDecreaseAccuracy, feature_sub1$richness, alpha = 2.5)
+  a2 <- parslet_score(feature_sub2$MeanDecreaseAccuracy, feature_sub2$richness, alpha = 2.5)
   
   sorted_indicesg1 <- order(g1, decreasing = TRUE)
   sorted_indicesg2 <- order(g2, decreasing = TRUE)
@@ -423,4 +424,4 @@ final_plot <- ggarrange(
 )
 print(final_plot)
 
-ggsave(final_plot,file=paste("../figs/CRC_feature.png",sep = ""),width=14, height=6, dpi = 500)
+ggsave(final_plot,file=paste("figs/CRC_feature.png",sep = ""),width=14, height=6, dpi = 500)

@@ -7,16 +7,17 @@ library(reshape2)
 library(ggpubr)
 library(paletteer)
 
-setwd("/Users/yrx/Downloads/feature_selection/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-features <- read.csv(file = "../results/Simulated0.01_features.csv")
+features <- read.csv(file = "results/Simulated0.01_features.csv")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
 
 for (ffs in c(0.05,0.1,0.2)){
   dat1 <- NULL
-  dat1_sub <- read.csv(file = paste("../data/Stool0.01_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
+  dat1_sub <- read.csv(file = paste("data/Stool0.01_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
   for (rea in 1:10){
     for (i in 1:ngroup){
         features_sub <- features[features$rea==rea & features$ff==ffs,]
@@ -79,14 +80,14 @@ pdf1[[1]] <- pdf1[[1]] + ylab("Frequency")
 p1 = do.call(ggarrange, c(pdf1, list(labels = c("a", "b", "c"),ncol = 3, nrow = 1),align="hv"))
 
 ##############################
-features <- read.csv(file = "../results/Simulated0.05_features.csv")
+features <- read.csv(file = "results/Simulated0.05_features.csv")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
 
 for (ffs in c(0.05,0.1,0.2)){
   dat1 <- NULL
-  dat1_sub <- read.csv(file = paste("../data/Stool0.05_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
+  dat1_sub <- read.csv(file = paste("data/Stool0.05_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
   for (rea in 1:10){
     for (i in 1:ngroup){
       features_sub <- features[features$rea==rea & features$ff==ffs,]
@@ -149,14 +150,14 @@ p2 = do.call(ggarrange, c(pdf1, list(labels = c("d", "e", "f"),ncol = 3, nrow = 
 
 
 #############################################
-features <- read.csv(file = "../results/Simulated0.2_features.csv")
+features <- read.csv(file = "results/Simulated0.2_features.csv")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
 
 for (ffs in c(0.05,0.1,0.2)){
   dat1 <- NULL
-  dat1_sub <- read.csv(file = paste("../data/Stool0.2_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
+  dat1_sub <- read.csv(file = paste("data/Stool0.2_f_",2,'_',ffs,'.csv',sep = ""),row.names = 1, header = T)
   for (rea in 1:10){
     for (i in 1:ngroup){
       features_sub <- features[features$rea==rea & features$ff==ffs,]
@@ -220,12 +221,12 @@ p3 = do.call(ggarrange, c(pdf1, list(labels = c("g", "h", "i"),ncol = 3, nrow = 
 p4 = ggarrange(p1,p2,p3,ncol = 1,nrow=3,align = "hv")
 print(p4)
 
-ggsave(p4,file=paste("../figs/Simulated_correlation2.png",sep = ""))
+ggsave(p4,file=paste("figs/Simulated_correlation2.png",sep = ""))
 
-features <- read.csv("../results/Simulated0.05_features.csv")
+features <- read.csv("results/Simulated0.05_features.csv")
 ngroup <- length(unique(features$frac))
 dat1 <- NULL
-dat1_sub <- read.csv("../data/Stool0.05_f_2_0.05.csv", row.names = 1)
+dat1_sub <- read.csv("data/Stool0.05_f_2_0.05.csv", row.names = 1)
 
 for (rea in 1:10) {
   for (i in 1:ngroup) {
@@ -253,10 +254,10 @@ new_df <- dat1 %>%
 
 new_df$frequency <- new_df$frequency / 10 / ngroup
 
-features <- read.csv("../results/Simulated0.01_features.csv")
+features <- read.csv("results/Simulated0.01_features.csv")
 ngroup <- length(unique(features$frac))
 dat1 <- NULL
-dat1_sub <- read.csv("../data/Stool0.01_f_2_0.1.csv", row.names = 1)
+dat1_sub <- read.csv("data/Stool0.01_f_2_0.1.csv", row.names = 1)
 
 for (rea in 1:10) {
   for (i in 1:ngroup) {
@@ -284,10 +285,10 @@ new_df <- dat1 %>%
 
 new_df$frequency <- new_df$frequency / 10 / ngroup
 
-features <- read.csv("../results/Simulated0.2_features.csv")
+features <- read.csv("results/Simulated0.2_features.csv")
 ngroup <- length(unique(features$frac))
 dat1 <- NULL
-dat1_sub <- read.csv("../data/Stool0.2_f_2_0.2.csv", row.names = 1)
+dat1_sub <- read.csv("data/Stool0.2_f_2_0.2.csv", row.names = 1)
 
 for (rea in 1:10) {
   for (i in 1:ngroup) {

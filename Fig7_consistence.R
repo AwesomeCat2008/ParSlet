@@ -8,9 +8,10 @@ library(ggpubr)
 library(unikn) 
 library(gridExtra)
 
-setwd("/Users/yrx/Downloads/FeatureSelection/feature_selection/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-features <- read.csv(file = "../results/Curated_feautures.csv")
+features <- read.csv(file = "results/Curated_feautures.csv")
 dat_features = NULL
 
 for (threshold in seq(0.02,0.2,by=0.02)){
@@ -23,9 +24,9 @@ for (threshold in seq(0.02,0.2,by=0.02)){
       i1 <- dat1_sub$study == study1
       g1 <-  dat1_sub$MeanDecreaseGini[i1]
       sorted_indicesg1 <- order(g1,decreasing = T)
-      g3 <- dat1_sub$MeanDecreaseGini[i1] *  (dat1_sub$richness[i1])^(2.5)
+      g3 <- parslet_score(dat1_sub$MeanDecreaseGini[i1], dat1_sub$richness[i1], alpha = 2.5)
       sorted_indicesg3 <- order(g3,decreasing = T)
-      g4 <- dat1_sub$MeanDecreaseGini[i1] *  (dat1_sub$richness[i1])
+      g4 <- parslet_score(dat1_sub$MeanDecreaseGini[i1], dat1_sub$richness[i1], alpha = 1)
       sorted_indicesg4 <- order(g4,decreasing = T)
       
       
@@ -128,9 +129,9 @@ for (threshold in seq(0.02,0.2,by=0.02)){
       i1 <- dat1_sub$study == study1
       g1 <-  dat1_sub$MeanDecreaseGini[i1]
       sorted_indicesg1 <- order(g1,decreasing = T)
-      g3 <- dat1_sub$MeanDecreaseGini[i1] *  (dat1_sub$richness[i1])^(2.5)
+      g3 <- parslet_score(dat1_sub$MeanDecreaseGini[i1], dat1_sub$richness[i1], alpha = 2.5)
       sorted_indicesg3 <- order(g3,decreasing = T)
-      g4 <- dat1_sub$MeanDecreaseGini[i1] *  (dat1_sub$richness[i1])
+      g4 <- parslet_score(dat1_sub$MeanDecreaseGini[i1], dat1_sub$richness[i1], alpha = 1)
       sorted_indicesg4 <- order(g4,decreasing = T)
       
       
@@ -248,4 +249,4 @@ p1 <- ggarrange(
 print(p1)
 
 
-ggsave(p1,file=paste("../figs/Curated_feature.png",sep = ""),width=10, height=5.5, dpi = 500,scale=0.9)
+ggsave(p1,file=paste("figs/Curated_feature.png",sep = ""),width=10, height=5.5, dpi = 500,scale=0.9)

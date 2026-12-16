@@ -11,9 +11,10 @@ library(treemapify)
 library(gridExtra)
 library(cowplot)
 
-setwd("/Users/yrx/Downloads/FeatureSelection/feature_selection/code")
+source("R/parslet.R")  # run from the repository root
+dir.create("figs", showWarnings = FALSE)
 
-df <- read.csv("../data/random_forest_microbiome_bib.csv")
+df <- read.csv("data/random_forest_microbiome_bib.csv")
 
 df$Feature.Importance.Keywords <- as.character(df$Feature.Importance.Keywords)
 
@@ -97,4 +98,4 @@ g3 <- plot_grid(
 )
 print(g3)
 
-ggsave("../figs/WOS.png", g3, width = 6.5, height = 7, dpi = 500)
+ggsave("figs/WOS.png", g3, width = 6.5, height = 7, dpi = 500)
