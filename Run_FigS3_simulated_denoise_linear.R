@@ -22,8 +22,7 @@ for (ff in c(0.2)){
       rf_model <- randomForest(
         status ~ .,
         data = train_data1,
-        importance = TRUE,
-        probability = TRUE
+        importance = TRUE
       )
       importance_data <- as.data.frame(importance(rf_model))
       importance_data$Feature <- rownames(importance_data)
@@ -82,8 +81,7 @@ for (ff in c(0.2)){
       rf_model <- randomForest(
         status ~ .,
         data = train_data1,
-        importance = TRUE,
-        probability = TRUE
+        importance = TRUE
       )
       importance_data <- as.data.frame(importance(rf_model))
       importance_data$Feature <- rownames(importance_data)
@@ -142,8 +140,7 @@ for (ff in c(0.2)){
       rf_model <- randomForest(
         status ~ .,
         data = train_data1,
-        importance = TRUE,
-        probability = TRUE
+        importance = TRUE
       )
       importance_data <- as.data.frame(importance(rf_model))
       importance_data$Feature <- rownames(importance_data)

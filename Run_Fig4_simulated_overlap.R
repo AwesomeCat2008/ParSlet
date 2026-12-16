@@ -24,8 +24,7 @@ for (rea in 1:10){
       rf_model <- randomForest(
         status ~ .,
         data = train_data,
-        importance = TRUE,
-        probability = TRUE
+        importance = TRUE
       )
       predictions <- predict(rf_model, test_data, type = "prob")
       roc_curve <- roc(test_data$status, predictions[, 1])
@@ -67,8 +66,7 @@ for (rea in 1:10){
       rf_model <- randomForest(
         status ~ .,
         data = train_data,
-        importance = TRUE,
-        probability = TRUE
+        importance = TRUE
       )
       predictions <- predict(rf_model, test_data, type = "prob")
       roc_curve <- roc(test_data$status, predictions[, 1])
@@ -111,8 +109,7 @@ for (rea in 1:10){
       rf_model <- randomForest(
         status ~ .,
         data = train_data,
-        importance = TRUE,
-        probability = TRUE
+        importance = TRUE
       )
       predictions <- predict(rf_model, test_data, type = "prob")
       roc_curve <- roc(test_data$status, predictions[, 1])

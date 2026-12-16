@@ -60,8 +60,7 @@ for (study in unique(sampleMetadata_sub1$study_name)){
       rf_model <- randomForest(
         status ~ .,
         data = train_data,
-        importance = TRUE,
-        probability = TRUE
+        importance = TRUE
       )
       importance_data <- as.data.frame(importance(rf_model))
       importance_data$Feature <- rownames(importance_data)
