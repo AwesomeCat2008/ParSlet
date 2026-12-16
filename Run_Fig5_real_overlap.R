@@ -43,6 +43,8 @@ for (ff in all_files){
       importance_data$ff = ff
       importance_data$frac = frac
       importance_data$rea = rea
+      # prevalence on the training rows only (README step 2), saved so figure scripts need not redraw them
+      importance_data$prevalence = colSums(train_data[, importance_data$Feature] > 0) / nrow(train_data)
       features = rbind(features,importance_data)
     }
   }

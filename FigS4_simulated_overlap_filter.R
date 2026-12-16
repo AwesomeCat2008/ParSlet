@@ -10,6 +10,7 @@ library(paletteer)
 setwd("/Users/yrx/Downloads/feature_selection/code")
 
 features <- read.csv(file = "../results/Simulated0.01_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
@@ -40,12 +41,12 @@ for (ffs in c(0.05,0.1,0.2)){
         sorted_indicesa1 <- order(a1,decreasing = T)
         sorted_indicesa2 <- order(a2,decreasing = T)
         
-        set.seed(rea)
-        train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)),]
-        train_table2 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[j] * ncol(dat1_sub)),]
-        
-        data_rich <- data.frame(species=colnames(train_table1),richness1=colSums(train_table1>0)/nrow(train_table1),
-                                richness2=colSums(train_table2>0)/nrow(train_table2))
+        # Prevalence on each run's own training rows, saved by the Run_* script
+        # (recomputing it from a fresh sample() included test rows and, for frac j, the wrong draw).
+        p1 <- features_sub$prevalence[i1]; names(p1) <- features_sub$Feature[i1]
+        p2 <- features_sub$prevalence[i2]; names(p2) <- features_sub$Feature[i2]
+        data_rich <- data.frame(species=names(p1),richness1=as.numeric(p1),
+                                richness2=as.numeric(p2[names(p1)]))
         
         
         g3 <- features_sub$MeanDecreaseGini[i1] *  as.numeric(data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)])
@@ -131,6 +132,7 @@ p1 = do.call(ggarrange, c(pdf1, list(labels = c("a", "b", "c"),ncol = 3, nrow = 
 
 
 features <- read.csv(file = "../results/Simulated0.05_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
@@ -161,12 +163,12 @@ for (ffs in c(0.05,0.1,0.2)){
         sorted_indicesa1 <- order(a1,decreasing = T)
         sorted_indicesa2 <- order(a2,decreasing = T)
         
-        set.seed(rea)
-        train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)),]
-        train_table2 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[j] * ncol(dat1_sub)),]
-        
-        data_rich <- data.frame(species=colnames(train_table1),richness1=colSums(train_table1>0)/nrow(train_table1),
-                                richness2=colSums(train_table2>0)/nrow(train_table2))
+        # Prevalence on each run's own training rows, saved by the Run_* script
+        # (recomputing it from a fresh sample() included test rows and, for frac j, the wrong draw).
+        p1 <- features_sub$prevalence[i1]; names(p1) <- features_sub$Feature[i1]
+        p2 <- features_sub$prevalence[i2]; names(p2) <- features_sub$Feature[i2]
+        data_rich <- data.frame(species=names(p1),richness1=as.numeric(p1),
+                                richness2=as.numeric(p2[names(p1)]))
         
         
         g3 <- features_sub$MeanDecreaseGini[i1] *  as.numeric(data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)])
@@ -252,6 +254,7 @@ p2 = do.call(ggarrange, c(pdf1, list(labels = c("d", "e", "f"),ncol = 3, nrow = 
 
 
 features <- read.csv(file = "../results/Simulated0.2_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
@@ -282,12 +285,12 @@ for (ffs in c(0.05,0.1,0.2)){
         sorted_indicesa1 <- order(a1,decreasing = T)
         sorted_indicesa2 <- order(a2,decreasing = T)
         
-        set.seed(rea)
-        train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)),]
-        train_table2 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[j] * ncol(dat1_sub)),]
-        
-        data_rich <- data.frame(species=colnames(train_table1),richness1=colSums(train_table1>0)/nrow(train_table1),
-                                richness2=colSums(train_table2>0)/nrow(train_table2))
+        # Prevalence on each run's own training rows, saved by the Run_* script
+        # (recomputing it from a fresh sample() included test rows and, for frac j, the wrong draw).
+        p1 <- features_sub$prevalence[i1]; names(p1) <- features_sub$Feature[i1]
+        p2 <- features_sub$prevalence[i2]; names(p2) <- features_sub$Feature[i2]
+        data_rich <- data.frame(species=names(p1),richness1=as.numeric(p1),
+                                richness2=as.numeric(p2[names(p1)]))
         
         
         g3 <- features_sub$MeanDecreaseGini[i1] *  as.numeric(data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)])

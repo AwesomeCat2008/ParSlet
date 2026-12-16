@@ -10,6 +10,7 @@ library(paletteer)
 setwd("/Users/yrx/Downloads/feature_selection/code")
 
 features <- read.csv(file = "../results/Simulated0.01_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
@@ -26,11 +27,9 @@ for (ffs in c(0.05,0.1,0.2)){
         sorted_indicesg1 <- order(g1,decreasing = T)
         sorted_indicesa1 <- order(a1,decreasing = T)
 
-        set.seed(rea)
-        train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)),]
+        # Prevalence on this run's own training rows, saved by Run_Fig4_simulated_overlap.R
+        data_rich <- data.frame(species = features_sub$Feature[i1], richness1 = features_sub$prevalence[i1])
 
-        data_rich <- data.frame(species=colnames(train_table1),richness1=colSums(train_table1>0)/nrow(train_table1))
-        
         r1 <- as.numeric(data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)])
 
         top_n = floor(0.1*length(g1))
@@ -80,6 +79,7 @@ p1 = do.call(ggarrange, c(pdf1, list(labels = c("a", "b", "c"),ncol = 3, nrow = 
 
 ##############################
 features <- read.csv(file = "../results/Simulated0.05_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
@@ -96,11 +96,9 @@ for (ffs in c(0.05,0.1,0.2)){
       sorted_indicesg1 <- order(g1,decreasing = T)
       sorted_indicesa1 <- order(a1,decreasing = T)
       
-      set.seed(rea)
-      train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)),]
-      
-      data_rich <- data.frame(species=colnames(train_table1),richness1=colSums(train_table1>0)/nrow(train_table1))
-      
+      # Prevalence on this run's own training rows, saved by Run_Fig4_simulated_overlap.R
+      data_rich <- data.frame(species = features_sub$Feature[i1], richness1 = features_sub$prevalence[i1])
+
       r1 <- as.numeric(data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)])
       
       top_n = floor(0.1*length(g1))
@@ -150,6 +148,7 @@ p2 = do.call(ggarrange, c(pdf1, list(labels = c("d", "e", "f"),ncol = 3, nrow = 
 
 #############################################
 features <- read.csv(file = "../results/Simulated0.2_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <-  length(unique(features$frac))
 pdf1 <- list()
 index <- 1
@@ -166,11 +165,9 @@ for (ffs in c(0.05,0.1,0.2)){
       sorted_indicesg1 <- order(g1,decreasing = T)
       sorted_indicesa1 <- order(a1,decreasing = T)
       
-      set.seed(rea)
-      train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)),]
-      
-      data_rich <- data.frame(species=colnames(train_table1),richness1=colSums(train_table1>0)/nrow(train_table1))
-      
+      # Prevalence on this run's own training rows, saved by Run_Fig4_simulated_overlap.R
+      data_rich <- data.frame(species = features_sub$Feature[i1], richness1 = features_sub$prevalence[i1])
+
       r1 <- as.numeric(data_rich$richness1[match(features_sub$Feature[i1],data_rich$species)])
       
       top_n = floor(0.1*length(g1))
@@ -223,6 +220,7 @@ print(p4)
 ggsave(p4,file=paste("../figs/Simulated_correlation2.png",sep = ""))
 
 features <- read.csv("../results/Simulated0.05_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <- length(unique(features$frac))
 dat1 <- NULL
 dat1_sub <- read.csv("../data/Stool0.05_f_2_0.05.csv", row.names = 1)
@@ -234,9 +232,9 @@ for (rea in 1:10) {
     g1 <- features_sub$MeanDecreaseGini[i1]
     sorted_indicesg1 <- order(g1, decreasing = TRUE)
     
-    set.seed(rea)
-    train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)), ]
-    data_rich <- data.frame(species = colnames(train_table1), richness1 = colSums(train_table1 > 0) / nrow(train_table1))
+    # Prevalence on this run's own training rows, saved by Run_Fig4_simulated_overlap.R
+    data_rich <- data.frame(species = features_sub$Feature[i1], richness1 = features_sub$prevalence[i1])
+
     r1 <- as.numeric(data_rich$richness1[match(features_sub$Feature[i1], data_rich$species)])
     
     top_n <- floor(0.1 * length(g1))
@@ -254,6 +252,7 @@ new_df <- dat1 %>%
 new_df$frequency <- new_df$frequency / 10 / ngroup
 
 features <- read.csv("../results/Simulated0.01_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <- length(unique(features$frac))
 dat1 <- NULL
 dat1_sub <- read.csv("../data/Stool0.01_f_2_0.1.csv", row.names = 1)
@@ -265,9 +264,9 @@ for (rea in 1:10) {
     g1 <- features_sub$MeanDecreaseGini[i1]
     sorted_indicesg1 <- order(g1, decreasing = TRUE)
     
-    set.seed(rea)
-    train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)), ]
-    data_rich <- data.frame(species = colnames(train_table1), richness1 = colSums(train_table1 > 0) / nrow(train_table1))
+    # Prevalence on this run's own training rows, saved by Run_Fig4_simulated_overlap.R
+    data_rich <- data.frame(species = features_sub$Feature[i1], richness1 = features_sub$prevalence[i1])
+
     r1 <- as.numeric(data_rich$richness1[match(features_sub$Feature[i1], data_rich$species)])
     
     top_n <- floor(0.1 * length(g1))
@@ -285,6 +284,7 @@ new_df <- dat1 %>%
 new_df$frequency <- new_df$frequency / 10 / ngroup
 
 features <- read.csv("../results/Simulated0.2_features.csv")
+if (!"prevalence" %in% names(features)) stop("features table has no prevalence column: re-run the Run_* script that writes it (it now saves training-set prevalence per run)")
 ngroup <- length(unique(features$frac))
 dat1 <- NULL
 dat1_sub <- read.csv("../data/Stool0.2_f_2_0.2.csv", row.names = 1)
@@ -296,9 +296,9 @@ for (rea in 1:10) {
     g1 <- features_sub$MeanDecreaseGini[i1]
     sorted_indicesg1 <- order(g1, decreasing = TRUE)
     
-    set.seed(rea)
-    train_table1 <- dat1_sub[sample(1:nrow(dat1_sub), size = unique(features_sub$frac)[i] * ncol(dat1_sub)), ]
-    data_rich <- data.frame(species = colnames(train_table1), richness1 = colSums(train_table1 > 0) / nrow(train_table1))
+    # Prevalence on this run's own training rows, saved by Run_Fig4_simulated_overlap.R
+    data_rich <- data.frame(species = features_sub$Feature[i1], richness1 = features_sub$prevalence[i1])
+
     r1 <- as.numeric(data_rich$richness1[match(features_sub$Feature[i1], data_rich$species)])
     
     top_n <- floor(0.1 * length(g1))
